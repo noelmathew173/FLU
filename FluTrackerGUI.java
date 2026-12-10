@@ -76,6 +76,7 @@ public class FluTrackerGUI extends JFrame
 	        JButton searchButton = new JButton("Search Cases");
 	        searchButton.addActionListener(e -> showSearchCases());
 	        JButton statisticsButton = new JButton("Statistics");
+	        statisticsButton.addActionListener(e -> showStatistics());
 
 	        // Create a panel with 2 rows and 2 columns
 	        JPanel buttonPanel = new JPanel();
@@ -380,6 +381,107 @@ public class FluTrackerGUI extends JFrame
 	    	    }
 	     }
 	 }
+	 private void showStatistics()
+	 {
+	     Statistics stats = new Statistics(manager.getAllCases());
+
+	     // Get total cases
+	     int totalCases = stats.getTotalCases();
+
+	     // Get flu severity statistics
+	     String[] severityLabels = {"Mild", "Moderate", "Severe"};
+
+	     int[] severityValues = {
+	         stats.countBySeverity("Mild"),
+	         stats.countBySeverity("Moderate"),
+	         stats.countBySeverity("Severe")
+	     };
+
+	     // Get influenza type statistics
+	     String[] fluLabels = {"Influenza A", "Influenza B"};
+
+	     int[] fluValues = {
+	         stats.countByFluType("Influenza A"),
+	         stats.countByFluType("Influenza B")
+	     };
+
+	     // Collect all dates in chronological order
+	     java.util.TreeSet<String> dates = new java.util.TreeSet<>();
+
+	     for (FluCase fluCase : manager.getAllCases())
+	     {
+	         dates.add(fluCase.getDateReported());
+	     }
+
+	     String[] dateLabels = dates.toArray(new String[0]);
+	     int[] dateValues = new int[dateLabels.length];
+
+	     // Count how many flu cases were reported on each date
+	     for (int i = 0; i < dateLabels.length; i++)
+	     {
+	         dateValues[i] = stats.countByDate(dateLabels[i]);
+	     }
+
+	     // Create a new statistics window
+	     JFrame graphFrame = new JFrame("Flu Case Statistics");
+
+	     graphFrame.setSize(900, 750);
+	     graphFrame.setLocationRelativeTo(this);
+	     graphFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+
+	     // Create main panel
+	     JPanel mainPanel = new JPanel();
+	     mainPanel.setLayout(new javax.swing.BoxLayout(
+	         mainPanel, javax.swing.BoxLayout.Y_AXIS
+	     ));
+
+	     // Display total number of cases
+	     JLabel totalLabel = new JLabel(
+	         "Total Flu Cases: " + totalCases,
+	         SwingConstants.CENTER
+	     );
+
+	     totalLabel.setFont(new Font("Arial", Font.BOLD, 24));
+	     totalLabel.setAlignmentX(java.awt.Component.CENTER_ALIGNMENT);
+
+	     mainPanel.add(totalLabel);
+
+	     // Create the severity bar graph
+	     StatisticsGraphPanel severityGraph = new StatisticsGraphPanel(
+	         "Flu Cases by Severity",
+	         severityLabels,
+	         severityValues,
+	         false
+	     );
+
+	     mainPanel.add(severityGraph);
+
+	     // Create the influenza type bar graph
+	     StatisticsGraphPanel fluGraph = new StatisticsGraphPanel(
+	         "Flu Cases by Influenza Type",
+	         fluLabels,
+	         fluValues,
+	         false
+	     );
+
+	     mainPanel.add(fluGraph);
+
+	     // Create the date line graph
+	     StatisticsGraphPanel dateGraph = new StatisticsGraphPanel(
+	         "Flu Cases Reported Over Time",
+	         dateLabels,
+	         dateValues,
+	         true
+	     );
+
+	     mainPanel.add(dateGraph);
+
+	     // Add scrolling 
+	     JScrollPane scrollPane = new JScrollPane(mainPanel);
+
+	     graphFrame.add(scrollPane);
+	     graphFrame.setVisible(true);
+	 }
 
 	    public static void main(String[] args)
 	    {
@@ -390,3 +492,4 @@ public class FluTrackerGUI extends JFrame
 	    }
 
 }
+
