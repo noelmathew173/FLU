@@ -1,0 +1,17 @@
+caseId,patientName,dateReported,fluType,severity,zipCode
+101,Test Patient 01,2026-11-01,Influenza A,Mild,92115
+102,Test Patient 02,2026-11-01,Influenza B,Moderate,92120
+103,Test Patient 03,2026-11-02,Influenza A,Severe,92122
+104,Test Patient 04,2026-11-03,Influenza A,Mild,92115
+105,Test Patient 05,2026-11-04,Influenza B,Mild,92103
+106,Test Patient 06,2026-11-05,Influenza A,Moderate,92126
+107,Test Patient 07,2026-11-06,Influenza B,Moderate,92120
+108,Test Patient 08,2026-11-07,Influenza A,Mild,92109
+109,Test Patient 09,2026-11-08,Influenza A,Severe,92115
+110,Test Patient 10,2026-11-09,Influenza B,Mild,92126
+111,Test Patient 11,2026-11-10,Influenza A,Moderate,92122
+112,Test Patient 12,2026-11-11,Influenza B,Mild,92103
+113,Test Patient 13,2026-11-12,Influenza A,Mild,92120
+114,Test Patient 14,2026-11-13,Influenza B,Severe,92109
+115,Test Patient 15,2026-11-14,Influenza A,Moderate,92115
+9998,ho,2026-07-05,Influenza A,Mild,92128
