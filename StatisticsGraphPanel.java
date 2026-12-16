@@ -8,7 +8,21 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.Dimension;
-
+/**
+ * Lead Author(s):
+ * @author Noel Mathew
+ * Resources:
+ * https://docs.oracle.com/javase/tutorial/uiswing/painting/
+ * https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/Graphics2D.html
+ * https://docs.oracle.com/javase/tutorial/2d/basic2d/?
+ * https://www.youtube.com/watch?v=9wAOe62KBtM
+ * https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/format/DateTimeFormatter.html?
+ * ChatGPT link: https://chatgpt.com/c/6b1ef0bf-c510-83e8-874a-2f5ee0ed50d4
+ * Responsibilities of interface:
+ * - Creates all the Graphs.
+ * - Other Contributers
+ * - Dad(Helped me with some of the coding especially for the date validation)
+ */
 public class StatisticsGraphPanel extends JPanel
 {
     private String title;
